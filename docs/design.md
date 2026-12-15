@@ -153,6 +153,76 @@ flowchart TD
     CheckSat -->|ไม่ใช่| Warning
 ```
 
+## Diagram อ้างอิงจากตัวอย่างในไฟล์ Lab05 HTML
+
+### Diagram 4: วงจร Self-Bias และกราฟ Transfer Characteristic
+
+อ้างอิงจาก **ภาพที่ 1** ในไฟล์ `Lab05_JFET_Project_Design_2-2569.html` (บรรทัด 72–134) แสดงวงจร N-channel JFET Self-Bias และกราฟ Transfer Characteristic เชิงแนวคิด
+
+```mermaid
+flowchart TD
+    subgraph Circuit ["วงจร N-channel JFET Self-Bias"]
+        VDD[+VDD] --> RD[R_D]
+        RD --> D[Drain]
+        D -->|I_D| Q[Q1 N-JFET]
+        Q --> S[Source]
+        S --> RS[R_S]
+        RS --> GND[GND]
+        G[Gate] -->|R_G| GND
+        G -.->|I_G ≈ 0| Q
+        S -.->|V_S = I_D·R_S| VGS[V_GS = V_G − V_S<br/>= −I_D·R_S]
+        D -.->|V_D| VDS[V_DS = V_D − V_S<br/>= V_DD − I_D·(R_D + R_S)]
+    end
+
+    subgraph Graph ["Transfer Characteristic (Shockley)"]
+        VP[V_P < 0] --> Curve[I_D = I_DSS·(1 − VGS/VP)^2]
+        Curve --> Qpoint[จุด Q บนเส้นโค้ง]
+        Zero[V_GS = 0] --> IDSS[I_D = I_DSS]
+        Cutoff[V_GS ≤ V_P] --> ZeroI[I_D ≈ 0]
+    end
+
+    Circuit -.->|ผล Q-point| Qpoint
+```
+
+### Diagram 5: Student-led Workflow
+
+อ้างอิงจาก **ภาพที่ 2** ในไฟล์ `Lab05_JFET_Project_Design_2-2569.html` (บรรทัด 165–192) แสดงขั้นตอนการทำงานที่นักศึกษาต้องตัดสินใจเองก่อนใช้ AI
+
+```mermaid
+flowchart LR
+    S1[01 · Individual<br/>คิดโจทย์เอง<br/>No AI yet] --> S2[02 · Own Scope<br/>ร่าง Scope เอง<br/>My decision]
+    S2 --> S3[03 · AI Review<br/>ถาม–ท้วง–ชี้ช่องว่าง<br/>Superpowers]
+    S3 --> S4[04 · Design & Build<br/>Diagram → Python<br/>AI-assisted]
+    S4 --> S5[05 · Verify<br/>นักศึกษาตรวจผล<br/>Engineering check]
+
+    style S1 fill:#e2f3ef,stroke:#07766e,stroke-width:2px
+    style S2 fill:#e2f3ef,stroke:#07766e,stroke-width:2px
+    style S3 fill:#eef3fa,stroke:#94b7c8,stroke-width:2px
+    style S4 fill:#eef3fa,stroke:#94b7c8,stroke-width:2px
+    style S5 fill:#fff4ea,stroke:#a65a2c,stroke-width:2px
+```
+
+### Diagram 6: Data Flow ของ JFET Analyzer
+
+อ้างอิงจาก **ภาพที่ 3** ในไฟล์ `Lab05_JFET_Project_Design_2-2569.html` (บรรทัด 246–276) แสดงการไหลของข้อมูลจากอินพุตผ่านการตรวจสอบ แยกเป็นโมดูล Transfer และ Self-Bias แล้วจึงแสดงผลและตรวจสอบ
+
+```mermaid
+flowchart TD
+    A[User Inputs<br/>CLI / Notebook<br/>เลือกได้เอง] --> B[Validate<br/>หน่วย / ขอบเขต<br/>Error ≠ result]
+    B --> C[Transfer Model<br/>I_D(VGS) · Curve<br/>VP ≤ VGS ≤ 0]
+    B --> D[Self-Bias Solver<br/>Q-point · Region Check]
+    C --> F[Results<br/>ตาราง + กราฟ<br/>Valid / Warning]
+    D --> F
+    F --> G[Student Verify<br/>สมการ + กรณีทดสอบ]
+
+    style A fill:#fff,stroke:#9ab6c5,stroke-width:2px
+    style B fill:#fff,stroke:#9ab6c5,stroke-width:2px
+    style C fill:#e5f5f0,stroke:#07766e,stroke-width:2px
+    style D fill:#e5f5f0,stroke:#07766e,stroke-width:2px
+    style F fill:#fff,stroke:#9ab6c5,stroke-width:2px
+    style G fill:#fff4ea,stroke:#a65a2c,stroke-width:2px
+```
+
 ---
 
 คำอธิบายโมดูลแต่ละส่วน:
