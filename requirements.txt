@@ -1,0 +1,3 @@
+# JFET Analyzer — Lab 05
+# ติดตั้งเฉพาะเมื่อต้องการวาดกราฟ transfer curve
+matplotlib
