@@ -31,6 +31,12 @@ jfet-analyzer/
 - ตรวจเงื่อนไข saturation: `V_DS ≥ V_GS − V_P` พร้อมแสดง warning ถ้าโมเดลใช้ไม่ได้
 - แสดงกราฟ transfer curve (`I_D` vs `V_GS`) พร้อมหน่วย
 
+## กราฟ Transfer Characteristic
+
+ตัวอย่างกราฟ (IDSS = 8 mA, VP = −4 V, ช่วง VGS = −4 V ถึง 0 V):
+
+![JFET Transfer Characteristic](outputs/transfer_curve.png)
+
 ## หน่วยที่ใช้
 
 กระแสเป็น **mA**, แรงดันเป็น **V**, ความต้านทานเป็น **kΩ**  
@@ -62,7 +68,7 @@ print(f"ID = {id_:.3f} mA")
 
 # Self-bias: VDD = 15 V, RD = 2 kΩ, RS = 1 kΩ, IDSS = 8 mA, VP = −4 V
 result = solve_self_bias(15.0, 2.0, 1.0, 8.0, -4.0)
-print(f"IDQ = {result.idq_mA:.3f} mA, VGSQ = {result.vgsq_V:.3f} V, VDSQ = {result.vds_V:.3f} V")
+print(f"IDQ = {result.id_mA:.3f} mA, VGSQ = {result.vgs_V:.3f} V, VDS = {result.vds_V:.3f} V")
 print(f"Status: {result.status}")
 if result.warning:
     print(f"Warning: {result.warning}")
