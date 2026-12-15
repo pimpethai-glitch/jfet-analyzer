@@ -2,244 +2,232 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>JFET Diagrams — อ้างอิงจาก Lab05 HTML</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JFET Diagrams — Lab 05</title>
 <style>
-  body{font-family:"Noto Sans Thai",Tahoma,Arial,sans-serif;background:#f3f7fa;color:#17344b;margin:0;padding:20px}
-  .shell{max-width:1160px;margin:auto;padding:0 20px}
-  h1{font-size:2rem;color:#103658;margin-bottom:20px}
-  h2{font-size:1.35rem;color:#103658;border-bottom:2px solid #07766e;padding-bottom:8px;margin-top:30px}
-  .diagram{border:1px solid #cedde7;border-radius:12px;background:#fff;padding:20px;margin:30px 0}
-  svg{display:block;max-width:100%;height:auto;background:#f7fafc;border-radius:8px}
-  .note{font-size:0.9rem;color:#486275;margin-top:8px}
-  .figcap{font-size:0.85rem;color:#486275;margin-top:10px;font-style:italic}
+  body{font-family:"Noto Sans Thai",Tahoma,Arial,sans-serif;background:#f3f7fa;color:#17344b;margin:0;padding:20px;line-height:1.6}
+  .shell{max-width:1100px;margin:auto}
+  h1{font-size:1.8rem;color:#103658;margin:0 0 8px}
+  h2{font-size:1.2rem;color:#103658;margin:0 0 10px}
+  .lead{color:#486275;margin:0 0 20px}
+  .diagram{border:1px solid #cedde7;border-radius:12px;background:#fff;padding:20px;margin:24px 0}
+  .note{font-size:.9rem;color:#486275;margin:0 0 12px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:800px){.two{grid-template-columns:1fr}}
+  svg{display:block;width:100%;height:auto;background:#f7fafc;border:1px solid #e3edf3;border-radius:8px}
+  .figcap{font-size:.85rem;color:#486275;margin:10px 0 0}
 </style>
 </head>
 <body>
 <div class="shell">
+  <h1>Diagram สำหรับ JFET Analyzer</h1>
+  <p class="lead">อ้างอิงจากตัวอย่างในไฟล์ <code>Lab05_JFET_Project_Design_2-2569.html</code> และ <code>docs/design.md</code></p>
 
-<h1>Diagram สำหรับ JFET Analyzer — อ้างอิงจาก Lab05 HTML</h1>
+  <!-- Diagram 1 -->
+  <div class="diagram">
+    <h2>1. วงจร N-channel JFET Self-Bias และกราฟ Transfer Characteristic</h2>
+    <p class="note">อ้างอิงภาพที่ 1 ใน Lab05 HTML (แนวคิด ไม่ใช่ค่าคำนวณจริง)</p>
+    <div class="two">
+      <svg viewBox="0 0 460 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="N-channel JFET self-bias circuit">
+        <rect width="460" height="430" fill="#f7fafc"/>
+        <text x="24" y="34" fill="#103658" font-size="20" font-weight="700">A · N-channel JFET Self-Bias</text>
 
-<!-- ===================== Diagram 1 : วงจร Self-Bias + Transfer ===================== -->
-<div class="diagram">
-<h2>1 · วงจร N-channel JFET Self-Bias และกราฟ Transfer Characteristic</h2>
-<p class="note">อ้างอิงจากภาพที่ 1 ในไฟล์ Lab05_JFET_Project_Design_2-2569.html</p>
+        <!-- VDD / RD / Drain / Source / RS -->
+        <g stroke="#395f75" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M250 70V102"/>
+          <rect x="239" y="102" width="22" height="55" fill="#fff"/>
+          <path d="M250 157V198"/>
+          <path d="M250 198V282"/>
+          <path d="M250 282V306"/>
+          <rect x="239" y="306" width="22" height="50" fill="#fff"/>
+          <path d="M250 356V386"/>
+          <!-- Gate line and RG -->
+          <path d="M120 236H250"/>
+          <path d="M225 227L250 236L225 245Z" fill="#395f75" stroke="none"/>
+          <path d="M120 236V306"/>
+          <rect x="109" y="306" width="22" height="50" fill="#fff"/>
+          <path d="M120 356V386H250"/>
+          <!-- Ground symbol -->
+          <path d="M185 386V396M173 396H197M177 401H193M181 406H189"/>
+        </g>
 
-<svg viewBox="0 0 500 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="circ1-title circ1-desc">
-<title id="circ1-title">N-channel JFET Self-Bias Circuit</title>
-<desc id="circ1-desc">วงจร N-channel JFET Self-Bias: VDD ต่อ RD ไปยัง Drain, Source ต่อ RS ลงกราวด์, Gate ต่อ RG ลงกราวด์, Gate arrow ชี้เข้าช่องนำของ N-channel JFET</desc>
-<rect width="500" height="430" fill="#f7fafc"/>
+        <!-- Nodes -->
+        <g fill="#395f75">
+          <circle cx="250" cy="70" r="3.5"/>
+          <circle cx="120" cy="236" r="3.5"/>
+          <circle cx="250" cy="386" r="3.5"/>
+        </g>
 
-<!-- VDD -->
-<circle cx="250" cy="45" r="4" fill="#103658"/>
-<text x="260" y="49" fill="#103658" font-size="15" font-weight="700">+VDD</text>
-<path d="M250 45V70" stroke="#395f75" stroke-width="2.5" fill="none"/>
+        <!-- Labels -->
+        <g fill="#254d67" font-size="16">
+          <text x="250" y="60" text-anchor="middle" font-weight="700">+VDD</text>
+          <text x="270" y="136" font-weight="700">RD</text>
+          <text x="270" y="338" font-weight="700">RS</text>
+          <text x="84" y="338" font-weight="700">RG</text>
+          <text x="268" y="206" font-weight="700">D</text>
+          <text x="96" y="228" font-weight="700">G</text>
+          <text x="268" y="274" font-weight="700">S</text>
+          <text x="268" y="236" font-size="13">Q1 (N-JFET)</text>
+          <text x="185" y="422" text-anchor="middle" font-size="13">GND</text>
+        </g>
+        <g fill="#486275" font-size="14">
+          <text x="24" y="120">Gate current</text>
+          <text x="24" y="140">I<tspan baseline-shift="sub" font-size="10">G</tspan> ≈ 0</text>
+        </g>
+      </svg>
 
-<!-- RD -->
-<rect x="239" y="70" width="22" height="55" fill="#fff"/>
-<path d="M250 125V155" stroke="#395f75" stroke-width="2.5" fill="none"/>
-<text x="265" y="100" fill="#103658" font-size="15" font-weight="700">RD</text>
+      <svg viewBox="0 0 460 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JFET transfer characteristic curve">
+        <rect width="460" height="430" fill="#f7fafc"/>
+        <text x="24" y="34" fill="#103658" font-size="20" font-weight="700">B · Transfer Characteristic</text>
 
-<!-- Drain -->
-<circle cx="250" cy="155" r="5" fill="#103658"/>
-<text x="265" y="163" fill="#103658" font-size="15">D</text>
+        <!-- Axes -->
+        <g stroke="#547087" stroke-width="2.5" fill="none">
+          <path d="M70 70V350H420"/>
+          <path d="M70 70L65 82M70 70L75 82"/>
+          <path d="M420 350L407 344M420 350L407 356"/>
+        </g>
 
-<!-- JFET channel (vertical) -->
-<path d="M250 155V210" stroke="#395f75" stroke-width="4" fill="none"/>
+        <!-- Labels -->
+        <g fill="#254d67" font-size="18" font-weight="700">
+          <text x="36" y="82">I<tspan baseline-shift="sub" font-size="12">D</tspan></text>
+          <text x="392" y="386">V<tspan baseline-shift="sub" font-size="12">GS</tspan></text>
+        </g>
+        <g fill="#486275" font-size="14">
+          <text x="70" y="372" text-anchor="middle">V<tspan baseline-shift="sub" font-size="10">P</tspan></text>
+          <text x="380" y="372" text-anchor="middle">0 V</text>
+          <text x="45" y="92" font-size="13">I<tspan baseline-shift="sub" font-size="9">DSS</tspan></text>
+        </g>
 
-<!-- Gate arrow pointing INTO channel -->
-<path d="M100 182H250" stroke="#395f75" stroke-width="2" fill="none"/>
-<path d="M225 173L250 182L225 191Z" fill="#395f75" stroke="none"/>
-<circle cx="100" cy="182" r="3" fill="#103658"/>
-<text x="60" y="190" fill="#103658" font-size="15">G</text>
+        <!-- Curve -->
+        <path d="M70 350 Q170 338 245 240T380 95" fill="none" stroke="#07766e" stroke-width="4"/>
 
-<!-- Source -->
-<circle cx="250" cy="210" r="5" fill="#103658"/>
-<text x="265" y="218" fill="#103658" font-size="15">S</text>
+        <!-- Q point guides -->
+        <path d="M245 240V350M70 240H245" fill="none" stroke="#a7c6c3" stroke-dasharray="6 5" stroke-width="2"/>
+        <circle cx="245" cy="240" r="7" fill="#a65a2c" stroke="#fff" stroke-width="2.5"/>
+        <text x="260" y="232" fill="#815025" font-size="18" font-weight="700">Q</text>
 
-<!-- RS -->
-<path d="M250 210V225" stroke="#395f75" stroke-width="2.5" fill="none"/>
-<rect x="239" y="225" width="22" height="50" fill="#fff"/>
-<path d="M250 275V300" stroke="#395f75" stroke-width="2.5" fill="none"/>
-<text x="265" y="265" fill="#103658" font-size="15" font-weight="700">RS</text>
+        <text x="300" y="130" fill="#07766e" font-size="14">Shockley model</text>
+        <text x="150" y="405" fill="#486275" font-size="13">Illustrative shape — not numerical data</text>
+      </svg>
+    </div>
+    <p class="figcap">ภาพที่ 1 · วงจร DC Self-Bias และกราฟ Transfer Characteristic แบบแนวคิด (ไม่ใช่ค่าคำนวณจริง) Gate ต่อกราวด์ผ่าน R<sub>G</sub> และลูกศร Gate ของ N-channel ชี้เข้าช่องนำ</p>
+  </div>
 
-<!-- RG -->
-<path d="M100 182V225" stroke="#395f75" stroke-width="2" fill="none"/>
-<rect x="89" y="225" width="22" height="50" fill="#fff"/>
-<path d="M100 275V300" stroke="#395f75" stroke-width="2.5" fill="none"/>
-<text x="50" y="265" fill="#103658" font-size="15" font-weight="700">RG</text>
+  <!-- Diagram 2 -->
+  <div class="diagram">
+    <h2>2. Student-led Workflow</h2>
+    <p class="note">อ้างอิงภาพที่ 2 ใน Lab05 HTML</p>
+    <svg viewBox="0 0 1000 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Student-led workflow">
+      <rect width="1000" height="220" fill="#f7fafc"/>
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#547087"/>
+        </marker>
+      </defs>
 
-<!-- Ground -->
-<path d="M250 300V320" stroke="#395f75" stroke-width="2" fill="none"/>
-<path d="M220 320H280" stroke="#395f75" stroke-width="2" fill="none"/>
-<path d="M230 325H270" stroke="#395f75" stroke-width="2" fill="none"/>
-<path d="M238 330H262" stroke="#395f75" stroke-width="2" fill="none"/>
-<text x="250" y="338" text-anchor="middle" fill="#103658" font-size="15" font-weight="700">GND</text>
+      <g font-size="15" fill="#17344b" text-anchor="middle">
+        <rect x="20" y="55" width="170" height="105" rx="8" fill="#e2f3ef" stroke="#07766e" stroke-width="2"/>
+        <text x="105" y="85" font-weight="700">01 · Individual</text>
+        <text x="105" y="108">คิดโจทย์เอง</text>
+        <text x="105" y="132" font-size="12" fill="#486275">No AI yet</text>
 
-<text x="230" y="172" fill="#254d67" font-size="13">Q1 (N-JFET)</text>
-<text x="40" y="125" fill="#486275" font-size="14">Gate current IG ≈ 0</text>
-<text x="40" y="145" fill="#486275" font-size="14">IG ≈ 0</text>
-</svg>
+        <rect x="220" y="55" width="170" height="105" rx="8" fill="#e2f3ef" stroke="#07766e" stroke-width="2"/>
+        <text x="305" y="85" font-weight="700">02 · Own Scope</text>
+        <text x="305" y="108">ร่าง Scope เอง</text>
+        <text x="305" y="132" font-size="12" fill="#486275">My decision</text>
 
-<svg viewBox="0 0 500 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph1-title graph1-desc">
-<title id="graph1-title">Transfer Characteristic</title>
-<desc id="graph1-desc">กราฟ Transfer Characteristic เชิงแนวคิด: แกน X คือ VGS (จาก VP ถึง 0 V), แกน Y คือ ID (mA), เส้นโค้ง Shockley พร้อมจุด Q</desc>
-<rect width="500" height="430" fill="#f7fafc"/>
+        <rect x="420" y="55" width="170" height="105" rx="8" fill="#eef3fa" stroke="#94b7c8" stroke-width="2"/>
+        <text x="505" y="85" font-weight="700">03 · AI Review</text>
+        <text x="505" y="108">ถาม–ท้วง–ชี้ช่องว่าง</text>
+        <text x="505" y="132" font-size="12" fill="#486275">Superpowers</text>
 
-<!-- Axes -->
-<path d="M60 30V370H440" stroke="#547087" stroke-width="2.5" fill="none"/>
-<path d="M60 30L55 41M60 30L65 41" stroke="#547087" stroke-width="2" fill="none"/>
-<path d="M440 370L428 362M440 370L428 378" stroke="#547087" stroke-width="2" fill="none"/>
-<text x="20" y="45" fill="#254d67" font-size="18" font-weight="700">ID</text>
-<text x="395" y="400" fill="#254d67" font-size="18" font-weight="700">VGS</text>
+        <rect x="620" y="55" width="170" height="105" rx="8" fill="#eef3fa" stroke="#94b7c8" stroke-width="2"/>
+        <text x="705" y="85" font-weight="700">04 · Design &amp; Build</text>
+        <text x="705" y="108">Diagram → Python</text>
+        <text x="705" y="132" font-size="12" fill="#486275">AI-assisted</text>
 
-<!-- Axis labels -->
-<text x="60" y="390" text-anchor="middle" fill="#486275" font-size="14">VP</text>
-<text x="380" y="390" text-anchor="middle" fill="#486275" font-size="14">0 V</text>
-<text x="35" y="60" fill="#486275" font-size="13">IDSS</text>
+        <rect x="820" y="55" width="160" height="105" rx="8" fill="#fff4ea" stroke="#a65a2c" stroke-width="2"/>
+        <text x="900" y="85" font-weight="700">05 · Verify</text>
+        <text x="900" y="108">นักศึกษาตรวจผล</text>
+        <text x="900" y="132" font-size="12" fill="#486275">Engineering check</text>
+      </g>
 
-<!-- Shockley curve -->
-<path d="M60 370 Q195 355 290 210T420 50" fill="none" stroke="#07766e" stroke-width="4"/>
-<text x="350" y="70" fill="#07766e" font-size="14">Shockley model</text>
+      <g stroke="#547087" stroke-width="2.5" fill="none" marker-end="url(#arr)">
+        <path d="M190 108H218"/>
+        <path d="M390 108H418"/>
+        <path d="M590 108H618"/>
+        <path d="M790 108H818"/>
+      </g>
 
-<!-- Q point -->
-<path d="M290 210V370M60 210H290" fill="none" stroke="#a7c6c3" stroke-dasharray="5 5" stroke-width="2"/>
-<circle cx="290" cy="210" r="7" fill="#a65a2c" stroke="#fff" stroke-width="2.5"/>
-<text x="308" y="201" fill="#815025" font-size="18" font-weight="700">Q</text>
+      <text x="20" y="32" fill="#07766e" font-size="13" font-weight="700">WHO MAKES THE DECISION?</text>
+      <text x="20" y="198" fill="#486275" font-size="13">AI ช่วยให้ทำงานเร็วขึ้น แต่ผู้เรียนต้องเลือกขอบเขต ตรวจสมการ และรับผิดชอบผลลัพธ์</text>
+    </svg>
+    <p class="figcap">ภาพที่ 2 · Student-led workflow: แนวคิดของนักศึกษาต้องมาก่อน AI และตรวจทานด้วยตนเองก่อนสร้างโปรแกรม</p>
+  </div>
 
-<text x="85" y="35" fill="#486275" font-size="13">IDSS</text>
-<text x="190" y="400" fill="#486275" font-size="13">Illustrative shape — not numerical data</text>
-</svg>
+  <!-- Diagram 3 -->
+  <div class="diagram">
+    <h2>3. Data Flow (ตาม docs/design.md)</h2>
+    <p class="note">เรียบง่ายตามคำขอ: Input → Validation → Transfer Model / Self-Bias Solver → Plot และ Warning (ไม่เติมฟีเจอร์พิเศษ)</p>
+    <svg viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JFET analyzer data flow">
+      <rect width="980" height="360" fill="#f7fafc"/>
+      <defs>
+        <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#547087"/>
+        </marker>
+      </defs>
 
-<p class="figcap">ภาพที่ 1 · วงจร DC Self-Bias และตัวอย่างรูปกราฟ Transfer Characteristic (ภาพแนวคิด ไม่ใช่ค่าที่คำนวณจริง) — JFET Gate ต่อกราวด์ผ่าน RG และ Gate arrow ของ N-channel ชี้เข้าช่องนำ</p>
-</div>
+      <!-- Boxes -->
+      <g font-size="15" fill="#17344b" text-anchor="middle">
+        <!-- Input -->
+        <rect x="30" y="145" width="140" height="80" rx="8" fill="#ffffff" stroke="#9ab6c5" stroke-width="2"/>
+        <text x="100" y="177" font-weight="700">Input</text>
+        <text x="100" y="200" font-size="12" fill="#486275">I_DSS, V_P, V_GS</text>
+        <text x="100" y="216" font-size="12" fill="#486275">V_DD, R_D, R_S</text>
 
-<!-- ===================== Diagram 2 : Student-led Workflow ===================== -->
-<div class="diagram">
-<h2>2 · กระบวนการทำงานนำโดยนักศึกษา (Student-led Workflow)</h2>
-<p class="note">อ้างอิงจากภาพที่ 2 ในไฟล์ Lab05_JFET_Project_Design_2-2569.html</p>
+        <!-- Validation -->
+        <rect x="220" y="145" width="150" height="80" rx="8" fill="#ffffff" stroke="#9ab6c5" stroke-width="2"/>
+        <text x="295" y="177" font-weight="700">Validation</text>
+        <text x="295" y="200" font-size="12" fill="#486275">ตรวจหน่วย / ขอบเขต</text>
+        <text x="295" y="216" font-size="12" fill="#486275">Error ≠ result</text>
 
-<svg viewBox="0 0 1000 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="workflow-title workflow-desc">
-<title id="workflow-title">Student-led design process</title>
-<desc id="workflow-desc">นักศึกษาคิดโจทย์และร่างขอบเขตด้วยตนเองก่อน จากนั้นให้ AI Review ออกแบบ Software ให้ AI ช่วย Build และตรวจผลด้วยตนเอง</desc>
-<rect width="1000" height="220" fill="#f7fafc"/>
+        <!-- Transfer Model -->
+        <rect x="440" y="70" width="170" height="80" rx="8" fill="#e5f5f0" stroke="#07766e" stroke-width="2"/>
+        <text x="525" y="102" font-weight="700">Transfer Model</text>
+        <text x="525" y="125" font-size="12" fill="#486275">Shockley: ID(VGS)</text>
+        <text x="525" y="141" font-size="12" fill="#486275">VP ≤ VGS ≤ 0</text>
 
-<defs><marker id="wfarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#547087"/></marker></defs>
+        <!-- Self-Bias Solver -->
+        <rect x="440" y="220" width="170" height="80" rx="8" fill="#e5f5f0" stroke="#07766e" stroke-width="2"/>
+        <text x="525" y="252" font-weight="700">Self-Bias Solver</text>
+        <text x="525" y="275" font-size="12" fill="#486275">VGS = −ID·RS</text>
+        <text x="525" y="291" font-size="12" fill="#486275">Q-point · Region Check</text>
 
-<g font-size="15" fill="#17344b" text-anchor="middle">
-<rect x="20" y="55" width="170" height="110" rx="8" fill="#e2f3ef" stroke="#07766e" stroke-width="2"/>
-<text x="105" y="88" font-weight="700">01 · Individual</text>
-<text x="105" y="110">คิดโจทย์เอง</text>
-<text x="105" y="132" font-size="12" fill="#486275">No AI yet</text>
+        <!-- Plot -->
+        <rect x="700" y="95" width="140" height="70" rx="8" fill="#ffffff" stroke="#9ab6c5" stroke-width="2"/>
+        <text x="770" y="126" font-weight="700">Plot</text>
+        <text x="770" y="148" font-size="12" fill="#486275">กราฟ ID vs VGS</text>
 
-<rect x="220" y="55" width="170" height="110" rx="8" fill="#e2f3ef" stroke="#07766e" stroke-width="2"/>
-<text x="305" y="88" font-weight="700">02 · Own Scope</text>
-<text x="305" y="110">ร่าง Scope เอง</text>
-<text x="305" y="132" font-size="12" fill="#486275">My decision</text>
+        <!-- Warning -->
+        <rect x="700" y="225" width="140" height="70" rx="8" fill="#fff4ea" stroke="#a65a2c" stroke-width="2"/>
+        <text x="770" y="254" font-weight="700">Warning</text>
+        <text x="770" y="276" font-size="12" fill="#74421e">โมเดลใช้ไม่ได้ / ผลไม่เชื่อถือได้</text>
+      </g>
 
-<rect x="420" y="55" width="170" height="110" rx="8" fill="#eef3fa" stroke="#94b7c8" stroke-width="2"/>
-<text x="505" y="88" font-weight="700">03 · AI Review</text>
-<text x="505" y="110">ถาม–ท้วง–ชี้ช่องว่าง</text>
-<text x="505" y="132" font-size="12" fill="#486275">Superpowers</text>
+      <!-- Arrows -->
+      <g stroke="#547087" stroke-width="2.5" fill="none" marker-end="url(#arr2)">
+        <path d="M170 185H218"/>
+        <path d="M370 185H405V110H438"/>
+        <path d="M370 185H405V260H438"/>
+        <path d="M610 110H698"/>
+        <path d="M610 260H698"/>
+      </g>
 
-<rect x="620" y="55" width="170" height="110" rx="8" fill="#eef3fa" stroke="#94b7c8" stroke-width="2"/>
-<text x="705" y="88" font-weight="700">04 · Design &amp; Build</text>
-<text x="705" y="110">Diagram → Python</text>
-<text x="705" y="132" font-size="12" fill="#486275">AI-assisted</text>
-
-<rect x="820" y="55" width="160" height="110" rx="8" fill="#fff4ea" stroke="#a65a2c" stroke-width="2"/>
-<text x="900" y="88" font-weight="700">05 · Verify</text>
-<text x="900" y="110">นักศึกษาตรวจผล</text>
-<text x="900" y="132" font-size="12" fill="#486275">Engineering check</text>
-</g>
-
-<g stroke="#547087" stroke-width="2.5" marker-end="url(#wfarr)">
-<path d="M191 110H217"/>
-<path d="M391 110H417"/>
-<path d="M591 110H617"/>
-<path d="M791 110H817"/>
-</g>
-
-<text x="20" y="30" fill="#07766e" font-size="14" font-weight="700">WHO MAKES THE DECISION?</text>
-<text x="20" y="200" fill="#486275" font-size="14">AI ช่วยให้ทำงานเร็วขึ้น แต่ผู้เรียนต้องเลือกขอบเขต ตรวจสมการ และรับผิดชอบผลลัพธ์</text>
-</svg>
-
-<p class="figcap">ภาพที่ 2 · Student-led workflow: แนวคิดของนักศึกษาต้องมาก่อน AI และคุณตรวจทานแบบของตัวเองก่อนลงมือสร้างโปรแกรม</p>
-</div>
-
-<!-- ===================== Diagram 3 : Data Flow (ตามคำขอปัจจุบัน) ===================== -->
-<div class="diagram">
-<h2>3 · Data Flow ของ JFET Analyzer</h2>
-<p class="note">ตามคำขอ: Input → Validation → Transfer Model → Self-Bias Solver → Plot และ Warning โดยไม่เติมฟีเจอร์พิเศษ</p>
-
-<svg viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dataflow-title dataflow-desc">
-<title id="dataflow-title">JFET Analyzer Data Flow</title>
-<desc id="dataflow-desc">Data Flow เรียบง่าย: Input → Validation แยกเป็น Transfer Model และ Self-Bias Solver ส่งผลไป Plot และ Warning</desc>
-<rect width="960" height="420" fill="#f7fafc"/>
-
-<defs>
-<marker id="dfarr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#547087"/></marker>
-</defs>
-
-<!-- Node style: rect, text -->
-<g font-family="Tahoma,Arial,sans-serif">
-
-<!-- Input -->
-<rect x="40" y="180" width="130" height="70" rx="8" fill="#fff" stroke="#9ab6c5" stroke-width="2"/>
-<text x="105" y="208" text-anchor="middle" font-weight="700" font-size="16">Input</text>
-<text x="105" y="230" text-anchor="middle" font-size="12" fill="#486275">I_DSS, V_P, V_GS,<br/>V_DD, R_D, R_S</text>
-
-<!-- Validation -->
-<rect x="260" y="180" width="130" height="70" rx="8" fill="#fff" stroke="#9ab6c5" stroke-width="2"/>
-<text x="325" y="208" text-anchor="middle" font-weight="700" font-size="16">Validation</text>
-<text x="325" y="230" text-anchor="middle" font-size="12" fill="#486275">ตรวจหน่วย / ขอบเขต</text>
-
-<!-- Transfer Model -->
-<rect x="480" y="80" width="150" height="70" rx="8" fill="#e5f5f0" stroke="#07766e" stroke-width="2"/>
-<text x="555" y="110" text-anchor="middle" font-weight="700" font-size="16">Transfer Model</text>
-<text x="555" y="132" text-anchor="middle" font-size="12" fill="#486275">Shockley: ID(VGS)</text>
-
-<!-- Self-Bias Solver -->
-<rect x="480" y="280" width="150" height="70" rx="8" fill="#e5f5f0" stroke="#07766e" stroke-width="2"/>
-<text x="555" y="310" text-anchor="middle" font-weight="700" font-size="16">Self-Bias Solver</text>
-<text x="555" y="332" text-anchor="middle" font-size="12" fill="#486275">Q-point · Region Check</text>
-
-<!-- Plot -->
-<rect x="720" y="180" width="120" height="70" rx="8" fill="#fff" stroke="#9ab6c5" stroke-width="2"/>
-<text x="780" y="208" text-anchor="middle" font-weight="700" font-size="16">Plot</text>
-<text x="780" y="230" text-anchor="middle" font-size="12" fill="#486275">กราฟ ID vs VGS</text>
-
-<!-- Warning -->
-<rect x="720" y="300" width="120" height="70" rx="8" fill="#fff4ea" stroke="#a65a2c" stroke-width="2"/>
-<text x="780" y="328" text-anchor="middle" font-weight="700" font-size="16">Warning</text>
-<text x="780" y="350" text-anchor="middle" font-size="12" fill="#74421e">VDS &lt; VGS − VP</text>
-
-</g>
-
-<!-- Arrows -->
-<g stroke="#547087" stroke-width="2.5" marker-end="url(#dfarr)">
-  <!-- Input -> Validation -->
-  <path d="M170 215H257"/>
-  <!-- Validation -> Transfer Model -->
-  <path d="M390 215H470V110H555"/>
-  <!-- Validation -> Self-Bias Solver -->
-  <path d="M390 215H470V310H555"/>
-  <!-- Transfer Model -> Plot -->
-  <path d="M630 110H710V215H720"/>
-  <!-- Self-Bias Solver -> Plot -->
-  <path d="M630 310H710V215H720"/>
-  <!-- Self-Bias Solver -> Warning -->
-  <path d="M630 310H710V330H720"/>
-  <!-- Transfer Model -> Warning (invalid VGS) -->
-  <path d="M630 110H710V285H720"/>
-</g>
-
-<!-- Warning label notes -->
-<text x="40" y="390" fill="#74421e" font-size="13">Warning แสดงเมื่อ: V_P ≥ 0, V_GS > 0, V_GS ≤ V_P (cutoff), หรือ V_DS &lt; V_GS − V_P</text>
-
-</svg>
-
-<p class="figcap">ภาพที่ 3 · Data Flow ของ JFET Analyzer: แยก Input, Validation, Transfer Model, Self-Bias Solver, Plot และ Warning โดยไม่เติมฟีเจอร์พิเศษ</p>
-</div>
+      <!-- Small note -->
+      <text x="30" y="340" fill="#486275" font-size="12">หมายเหตุ: หาก validation ไม่ผ่าน หรือ VDS &lt; VGS − VP ให้แสดง Warning แทนผลที่เชื่อถือได้</text>
+    </svg>
+    <p class="figcap">ภาพที่ 3 · Data Flow ของ JFET Analyzer ตาม docs/design.md: รับ Input ตรวจสอบ แยกคำนวณ Transfer และ Self-Bias แล้วแสดง Plot หรือ Warning</p>
+  </div>
 
 </div>
 </body>
