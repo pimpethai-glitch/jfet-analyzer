@@ -68,6 +68,93 @@ flowchart TD
     F --> G
 ```
 
+## Diagram ช่วยแก้ไขปัญหา Input/Output และเงื่อนไขการทำงาน
+
+### Diagram 1: แยกอินพุต/เอาต์พุตระหว่าง Transfer และ Self-Bias
+
+แก้ปัญหา: ในวงจร self-bias `V_GS` **ไม่ใช่ค่าป้อนอิสระ** แต่เกิดจาก `V_GS = −I_D × R_S` ดังนั้นต้องแยกโมดูลออกจากกันชัดเจน ไม่งั้นจะคำนวณ Q-point ไม่ได้
+
+```mermaid
+flowchart TD
+    subgraph Input ["อินพุตแยกตามส่วน"]
+        T1[Transfer:<br/>I_DSS (mA), V_P (V), V_GS (V)]
+        S1[Self-Bias:<br/>V_DD (V), R_D (kΩ), R_S (kΩ),<br/>I_DSS (mA), V_P (V)]
+    end
+
+    subgraph Transfer ["Transfer Model (FR-01)"]
+        T2[Validate: V_P < 0, V_GS ≤ 0]
+        T3[Shockley:<br/>I_D = I_DSS*(1−VGS/VP)^2]
+        T4[Output:<br/>I_D (mA)]
+    end
+
+    subgraph SelfBias ["Self-Bias Solver (FR-03)"]
+        S2[Validate: V_P < 0,<br/>V_DD > 0, R_D ≥ 0, R_S > 0]
+        S3[Bisection on ID:<br/>VGS = −ID·RS]
+        S4[VDS = VDD − ID·(RD+RS)]
+        S5[Check Saturation:<br/>VDS ≥ VGS − VP]
+        S6[Output:<br/>I_DQ, V_GSQ, V_DS,<br/>สถานะ + warning]
+    end
+
+    T1 --> T2
+    T2 --> T3
+    T3 --> T4
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+```
+
+### Diagram 2: วงจร Self-Bias และสมการ V_GS
+
+แสดงที่มาของ `V_GS = −I_D × R_S` และ `V_DS = V_DD − I_D × (R_D + R_S)` ว่าทำไมจึงต้องมี `R_D` และ `R_S` เป็นอินพุต
+
+```mermaid
+flowchart LR
+    VDD[+VDD] --> RD[R_D]
+    RD --> D[Drain]
+    D -->|I_D| JFET[N-channel JFET]
+    JFET --> S[Source]
+    S --> RS[R_S]
+    RS --> GND[GND]
+    G[Gate] -->|R_G| GND
+    G -.->|I_G ≈ 0| JFET
+    S -.->|V_S = I_D·R_S| VGS[V_GS = V_G − V_S<br/>= 0 − I_D·R_S<br/>= −I_D·R_S]
+    D -.->|V_D| VDS[V_DS = V_D − V_S<br/>= V_DD − I_D·R_D − I_D·R_S<br/>= V_DD − I_D·(R_D + R_S)]
+```
+
+### Diagram 3: ตรวจสอบเงื่อนไขการทำงาน (Validation Flowchart)
+
+แสดงขั้นตอนตรวจสอบว่า `V_P` เป็นลบหรือไม่, `V_GS` เกิน 0 หรือไม่, cutoff หรือไม่, และเงื่อนไข saturation `V_DS ≥ V_GS − V_P` ผ่านหรือไม่
+
+```mermaid
+flowchart TD
+    Start([เริ่มคำนวณ])
+    CheckVP{V_P ≥ 0?}
+    ErrorVP[Error: V_P ต้องเป็นลบ<br/>สำหรับ JFET N-channel]
+    CheckVGS{V_GS > 0?}
+    ErrorVGS[Error: V_GS > 0<br/>นอกขอบเขต Lab]
+    CheckCutoff{V_GS ≤ V_P?}
+    Cutoff[I_D ≈ 0 (cutoff)]
+    Shockley[I_D = I_DSS*(1−VGS/VP)^2]
+    CheckSat{V_DS ≥ V_GS − V_P?}
+    Valid[สถานะ: valid<br/>ค่าเชื่อถือได้]
+    Warning[สถานะ: warning<br/>VDS < V_GS − V_P<br/>โมเดลอาจใช้ไม่ได้]
+
+    Start --> CheckVP
+    CheckVP -->|ใช่| ErrorVP
+    CheckVP -->|ไม่ใช่| CheckVGS
+    CheckVGS -->|ใช่| ErrorVGS
+    CheckVGS -->|ไม่ใช่| CheckCutoff
+    CheckCutoff -->|ใช่| Cutoff
+    CheckCutoff -->|ไม่ใช่| Shockley
+    Shockley --> CheckSat
+    CheckSat -->|ใช่| Valid
+    CheckSat -->|ไม่ใช่| Warning
+```
+
+---
+
 คำอธิบายโมดูลแต่ละส่วน:
 
 1. **User Inputs** — รับพารามิเตอร์ JFET จากผู้ใช้หรือจากสคริปต์ทดสอบ
