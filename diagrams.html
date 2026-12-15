@@ -16,12 +16,13 @@
   @media(max-width:800px){.two{grid-template-columns:1fr}}
   svg{display:block;width:100%;height:auto;background:#f7fafc;border:1px solid #e3edf3;border-radius:8px}
   .figcap{font-size:.85rem;color:#486275;margin:10px 0 0}
-  .controls{display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));gap:10px;margin:12px 0}
-  @media(max-width:800px){.controls{grid-template-columns:repeat(2,minmax(100px,1fr));}}
+  .controls{display:grid;grid-template-columns:repeat(6,minmax(100px,1fr));gap:10px;margin:12px 0}
+  @media(max-width:900px){.controls{grid-template-columns:repeat(3,minmax(100px,1fr));}}
+  @media(max-width:600px){.controls{grid-template-columns:repeat(2,minmax(100px,1fr));}}
   .controls label{display:block;font-size:.85rem;color:#486275;margin-bottom:4px}
   .controls input{width:100%;padding:8px;border:1px solid #cedde7;border-radius:6px;font-size:1rem;box-sizing:border-box}
-  .results{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;margin:12px 0}
-  @media(max-width:800px){.results{grid-template-columns:repeat(2,minmax(120px,1fr));}}
+  .results{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:10px;margin:12px 0}
+  @media(max-width:900px){.results{grid-template-columns:repeat(2,minmax(120px,1fr));}}
   .card{background:#f6fafc;border:1px solid #dce7ee;border-radius:8px;padding:10px}
   .card .k{font-size:.8rem;color:#486275}
   .card .v{font-size:1.1rem;font-weight:700;color:#103658}
@@ -42,16 +43,18 @@
     <div class="controls">
       <div><label for="in_idss">I<sub>DSS</sub> (mA)</label><input id="in_idss" type="number" step="0.1" value="8"></div>
       <div><label for="in_vp">V<sub>P</sub> (V, ต้องเป็นลบ)</label><input id="in_vp" type="number" step="0.1" value="-4"></div>
+      <div><label for="in_vgs">V<sub>GS</sub> (V)</label><input id="in_vgs" type="number" step="0.1" value="-2"></div>
       <div><label for="in_vdd">V<sub>DD</sub> (V)</label><input id="in_vdd" type="number" step="0.1" value="15"></div>
       <div><label for="in_rd">R<sub>D</sub> (kΩ)</label><input id="in_rd" type="number" step="0.1" value="2"></div>
       <div><label for="in_rs">R<sub>S</sub> (kΩ)</label><input id="in_rs" type="number" step="0.1" value="1"></div>
     </div>
 
     <div class="results">
+      <div class="card"><div class="k">I<sub>D</sub> ที่ V<sub>GS</sub> ที่เลือก (mA)</div><div class="v" id="out_id_vgs">-</div></div>
       <div class="card"><div class="k">I<sub>DQ</sub> (mA)</div><div class="v" id="out_idq">-</div></div>
       <div class="card"><div class="k">V<sub>GSQ</sub> (V)</div><div class="v" id="out_vgsq">-</div></div>
       <div class="card"><div class="k">V<sub>DS</sub> (V)</div><div class="v" id="out_vds">-</div></div>
-      <div class="card"><div class="k">สถานะ</div><div class="v" id="out_status">-</div></div>
+      <div class="card"><div class="k">สถานะ Self-Bias</div><div class="v" id="out_status">-</div></div>
     </div>
     <div id="msg_ok" class="ok"></div>
     <div id="msg_warn" class="warn"></div>
@@ -134,6 +137,8 @@
         <path id="qguide" d="" fill="none" stroke="#a7c6c3" stroke-dasharray="6 5" stroke-width="2"/>
         <circle id="qdot" cx="0" cy="0" r="6" fill="#a65a2c" stroke="#fff" stroke-width="2" style="display:none"/>
         <text id="qlabel" x="0" y="0" fill="#815025" font-size="16" font-weight="700" style="display:none">Q</text>
+        <circle id="vgdot" cx="0" cy="0" r="5" fill="#125e8d" stroke="#fff" stroke-width="2" style="display:none"/>
+        <text id="vglabel" x="0" y="0" fill="#125e8d" font-size="13" font-weight="700" style="display:none">VGS</text>
         <text id="plotNote" x="130" y="410" fill="#486275" font-size="12">คำนวณจากสมการ Shockley (สอดคล้องกับโมดูลจริง)</text>
       </svg>
     </div>
@@ -310,10 +315,12 @@ function fmt(n, digits=3) { return Number.isFinite(n) ? n.toFixed(digits) : "-";
 function update() {
   const idss = parseFloat(document.getElementById('in_idss').value);
   const vp = parseFloat(document.getElementById('in_vp').value);
+  const vgsIn = parseFloat(document.getElementById('in_vgs').value);
   const vdd = parseFloat(document.getElementById('in_vdd').value);
   const rd = parseFloat(document.getElementById('in_rd').value);
   const rs = parseFloat(document.getElementById('in_rs').value);
 
+  const outIdVgs = document.getElementById('out_id_vgs');
   const outIdq = document.getElementById('out_idq');
   const outVgsq = document.getElementById('out_vgsq');
   const outVds = document.getElementById('out_vds');
@@ -352,6 +359,16 @@ function update() {
   } catch (e) {
     transferOk = false;
     showWarn("Input error: " + e.message);
+  }
+
+  // ID at selected VGS (transfer model)
+  let idAtVgs = null;
+  try {
+    idAtVgs = transferCurrent(idss, vp, vgsIn);
+    outIdVgs.textContent = fmt(idAtVgs) + " mA";
+  } catch (e) {
+    outIdVgs.textContent = "-";
+    if (transferOk) showWarn("VGS input error: " + e.message);
   }
 
   // Solve self-bias
@@ -403,9 +420,23 @@ function update() {
   } else {
     qdot.style.display = 'none'; qlabel.style.display = 'none'; qguide.setAttribute('d','');
   }
+
+  // Selected VGS point
+  const vgdot = document.getElementById('vgdot');
+  const vglabel = document.getElementById('vglabel');
+  if (transferOk && Number.isFinite(idAtVgs) && Number.isFinite(vgsIn)) {
+    // Clamp drawing to plot range for visibility
+    const vx = Math.min(Math.max(sx(vgsIn), plot.x0), plot.x1);
+    const vy = Math.min(Math.max(sy(idAtVgs), plot.y1), plot.y0);
+    vgdot.setAttribute('cx', vx); vgdot.setAttribute('cy', vy); vgdot.style.display = 'block';
+    vglabel.setAttribute('x', vx + 8); vglabel.setAttribute('y', vy - 10); vglabel.style.display = 'block';
+    vglabel.textContent = `VGS=${fmt(vgsIn,2)}V, ID=${fmt(idAtVgs,2)}mA`;
+  } else {
+    vgdot.style.display = 'none'; vglabel.style.display = 'none';
+  }
 }
 
-['in_idss','in_vp','in_vdd','in_rd','in_rs'].forEach(id => {
+['in_idss','in_vp','in_vgs','in_vdd','in_rd','in_rs'].forEach(id => {
   document.getElementById(id).addEventListener('input', update);
 });
 update();
