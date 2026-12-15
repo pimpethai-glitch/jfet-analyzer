@@ -16,6 +16,17 @@
   @media(max-width:800px){.two{grid-template-columns:1fr}}
   svg{display:block;width:100%;height:auto;background:#f7fafc;border:1px solid #e3edf3;border-radius:8px}
   .figcap{font-size:.85rem;color:#486275;margin:10px 0 0}
+  .controls{display:grid;grid-template-columns:repeat(5,minmax(100px,1fr));gap:10px;margin:12px 0}
+  @media(max-width:800px){.controls{grid-template-columns:repeat(2,minmax(100px,1fr));}}
+  .controls label{display:block;font-size:.85rem;color:#486275;margin-bottom:4px}
+  .controls input{width:100%;padding:8px;border:1px solid #cedde7;border-radius:6px;font-size:1rem;box-sizing:border-box}
+  .results{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;margin:12px 0}
+  @media(max-width:800px){.results{grid-template-columns:repeat(2,minmax(120px,1fr));}}
+  .card{background:#f6fafc;border:1px solid #dce7ee;border-radius:8px;padding:10px}
+  .card .k{font-size:.8rem;color:#486275}
+  .card .v{font-size:1.1rem;font-weight:700;color:#103658}
+  .warn{background:#fff4ea;border-left:4px solid #a65a2c;color:#74421e;padding:10px 12px;border-radius:4px;margin-top:10px;display:none}
+  .ok{background:#eaf6f2;border-left:4px solid #07766e;color:#1f5a57;padding:10px 12px;border-radius:4px;margin-top:10px;display:none}
 </style>
 </head>
 <body>
@@ -25,45 +36,58 @@
 
   <!-- Diagram 1 -->
   <div class="diagram">
-    <h2>1. วงจร N-channel JFET Self-Bias และกราฟ Transfer Characteristic</h2>
-    <p class="note">อ้างอิงภาพที่ 1 ใน Lab05 HTML (แนวคิด ไม่ใช่ค่าคำนวณจริง)</p>
+    <h2>1. วงจร N-channel JFET Self-Bias และกราฟ Transfer Characteristic (ปรับค่าได้)</h2>
+    <p class="note">อ้างอิงภาพที่ 1 ใน Lab05 HTML — กราฟและค่า Q-point คำนวณด้วยตรรกะเดียวกับ <code>src/jfet_model.py</code> และ <code>src/self_bias.py</code></p>
+
+    <div class="controls">
+      <div><label for="in_idss">I<sub>DSS</sub> (mA)</label><input id="in_idss" type="number" step="0.1" value="8"></div>
+      <div><label for="in_vp">V<sub>P</sub> (V, ต้องเป็นลบ)</label><input id="in_vp" type="number" step="0.1" value="-4"></div>
+      <div><label for="in_vdd">V<sub>DD</sub> (V)</label><input id="in_vdd" type="number" step="0.1" value="15"></div>
+      <div><label for="in_rd">R<sub>D</sub> (kΩ)</label><input id="in_rd" type="number" step="0.1" value="2"></div>
+      <div><label for="in_rs">R<sub>S</sub> (kΩ)</label><input id="in_rs" type="number" step="0.1" value="1"></div>
+    </div>
+
+    <div class="results">
+      <div class="card"><div class="k">I<sub>DQ</sub> (mA)</div><div class="v" id="out_idq">-</div></div>
+      <div class="card"><div class="k">V<sub>GSQ</sub> (V)</div><div class="v" id="out_vgsq">-</div></div>
+      <div class="card"><div class="k">V<sub>DS</sub> (V)</div><div class="v" id="out_vds">-</div></div>
+      <div class="card"><div class="k">สถานะ</div><div class="v" id="out_status">-</div></div>
+    </div>
+    <div id="msg_ok" class="ok"></div>
+    <div id="msg_warn" class="warn"></div>
+
     <div class="two">
       <svg viewBox="0 0 460 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="N-channel JFET self-bias circuit">
         <rect width="460" height="430" fill="#f7fafc"/>
         <text x="24" y="34" fill="#103658" font-size="20" font-weight="700">A · N-channel JFET Self-Bias</text>
 
-        <!-- VDD / RD / Drain / Source / RS -->
         <g stroke="#395f75" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <path d="M250 70V102"/>
-          <rect x="239" y="102" width="22" height="55" fill="#fff"/>
+          <rect x="239" y="102" width="22" height="55" fill="#fff" stroke="#395f75"/>
           <path d="M250 157V198"/>
           <path d="M250 198V282"/>
           <path d="M250 282V306"/>
-          <rect x="239" y="306" width="22" height="50" fill="#fff"/>
+          <rect x="239" y="306" width="22" height="50" fill="#fff" stroke="#395f75"/>
           <path d="M250 356V386"/>
-          <!-- Gate line and RG -->
           <path d="M120 236H250"/>
           <path d="M225 227L250 236L225 245Z" fill="#395f75" stroke="none"/>
           <path d="M120 236V306"/>
-          <rect x="109" y="306" width="22" height="50" fill="#fff"/>
+          <rect x="109" y="306" width="22" height="50" fill="#fff" stroke="#395f75"/>
           <path d="M120 356V386H250"/>
-          <!-- Ground symbol -->
           <path d="M185 386V396M173 396H197M177 401H193M181 406H189"/>
         </g>
 
-        <!-- Nodes -->
         <g fill="#395f75">
           <circle cx="250" cy="70" r="3.5"/>
           <circle cx="120" cy="236" r="3.5"/>
           <circle cx="250" cy="386" r="3.5"/>
         </g>
 
-        <!-- Labels -->
         <g fill="#254d67" font-size="16">
-          <text x="250" y="60" text-anchor="middle" font-weight="700">+VDD</text>
-          <text x="270" y="136" font-weight="700">RD</text>
-          <text x="270" y="338" font-weight="700">RS</text>
-          <text x="84" y="338" font-weight="700">RG</text>
+          <text x="250" y="60" text-anchor="middle" font-weight="700">+V<tspan baseline-shift="sub" font-size="11">DD</tspan></text>
+          <text x="270" y="136" font-weight="700">R<tspan baseline-shift="sub" font-size="11">D</tspan></text>
+          <text x="270" y="338" font-weight="700">R<tspan baseline-shift="sub" font-size="11">S</tspan></text>
+          <text x="84" y="338" font-weight="700">R<tspan baseline-shift="sub" font-size="11">G</tspan></text>
           <text x="268" y="206" font-weight="700">D</text>
           <text x="96" y="228" font-weight="700">G</text>
           <text x="268" y="274" font-weight="700">S</text>
@@ -74,43 +98,46 @@
           <text x="24" y="120">Gate current</text>
           <text x="24" y="140">I<tspan baseline-shift="sub" font-size="10">G</tspan> ≈ 0</text>
         </g>
+        <!-- Live labels -->
+        <g fill="#07766e" font-size="13" font-weight="700">
+          <text id="lbl_vdd" x="292" y="60">15 V</text>
+          <text id="lbl_rd" x="292" y="136">2 kΩ</text>
+          <text id="lbl_rs" x="292" y="338">1 kΩ</text>
+          <text id="lbl_idq" x="292" y="206">I_DQ = -</text>
+          <text id="lbl_vgsq" x="24" y="260">V_GSQ = -</text>
+          <text id="lbl_vds" x="292" y="274">V_DS = -</text>
+        </g>
       </svg>
 
-      <svg viewBox="0 0 460 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JFET transfer characteristic curve">
+      <svg id="transferSvg" viewBox="0 0 460 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JFET transfer characteristic curve">
         <rect width="460" height="430" fill="#f7fafc"/>
         <text x="24" y="34" fill="#103658" font-size="20" font-weight="700">B · Transfer Characteristic</text>
 
-        <!-- Axes -->
         <g stroke="#547087" stroke-width="2.5" fill="none">
           <path d="M70 70V350H420"/>
           <path d="M70 70L65 82M70 70L75 82"/>
           <path d="M420 350L407 344M420 350L407 356"/>
         </g>
 
-        <!-- Labels -->
         <g fill="#254d67" font-size="18" font-weight="700">
-          <text x="36" y="82">I<tspan baseline-shift="sub" font-size="12">D</tspan></text>
-          <text x="392" y="386">V<tspan baseline-shift="sub" font-size="12">GS</tspan></text>
+          <text x="36" y="82">I<tspan baseline-shift="sub" font-size="12">D</tspan> (mA)</text>
+          <text x="360" y="392">V<tspan baseline-shift="sub" font-size="12">GS</tspan> (V)</text>
         </g>
-        <g fill="#486275" font-size="14">
-          <text x="70" y="372" text-anchor="middle">V<tspan baseline-shift="sub" font-size="10">P</tspan></text>
-          <text x="380" y="372" text-anchor="middle">0 V</text>
-          <text x="45" y="92" font-size="13">I<tspan baseline-shift="sub" font-size="9">DSS</tspan></text>
+        <g fill="#486275" font-size="13">
+          <text id="ax_vp" x="70" y="372" text-anchor="middle">VP</text>
+          <text x="380" y="372" text-anchor="middle">0</text>
+          <text id="ax_idss" x="38" y="95">IDSS</text>
         </g>
 
-        <!-- Curve -->
-        <path d="M70 350 Q170 338 245 240T380 95" fill="none" stroke="#07766e" stroke-width="4"/>
-
-        <!-- Q point guides -->
-        <path d="M245 240V350M70 240H245" fill="none" stroke="#a7c6c3" stroke-dasharray="6 5" stroke-width="2"/>
-        <circle cx="245" cy="240" r="7" fill="#a65a2c" stroke="#fff" stroke-width="2.5"/>
-        <text x="260" y="232" fill="#815025" font-size="18" font-weight="700">Q</text>
-
-        <text x="300" y="130" fill="#07766e" font-size="14">Shockley model</text>
-        <text x="150" y="405" fill="#486275" font-size="13">Illustrative shape — not numerical data</text>
+        <!-- Dynamic curve and Q point -->
+        <path id="curve" d="" fill="none" stroke="#07766e" stroke-width="3.5"/>
+        <path id="qguide" d="" fill="none" stroke="#a7c6c3" stroke-dasharray="6 5" stroke-width="2"/>
+        <circle id="qdot" cx="0" cy="0" r="6" fill="#a65a2c" stroke="#fff" stroke-width="2" style="display:none"/>
+        <text id="qlabel" x="0" y="0" fill="#815025" font-size="16" font-weight="700" style="display:none">Q</text>
+        <text id="plotNote" x="130" y="410" fill="#486275" font-size="12">คำนวณจากสมการ Shockley (สอดคล้องกับโมดูลจริง)</text>
       </svg>
     </div>
-    <p class="figcap">ภาพที่ 1 · วงจร DC Self-Bias และกราฟ Transfer Characteristic แบบแนวคิด (ไม่ใช่ค่าคำนวณจริง) Gate ต่อกราวด์ผ่าน R<sub>G</sub> และลูกศร Gate ของ N-channel ชี้เข้าช่องนำ</p>
+    <p class="figcap">ภาพที่ 1 · ปรับค่าแล้วกราฟ Transfer และจุด Q จะเปลี่ยนตาม (คำนวณด้วย logic เดียวกับ <code>src/jfet_model.py</code> และ <code>src/self_bias.py</code>)</p>
   </div>
 
   <!-- Diagram 2 -->
@@ -230,5 +257,158 @@
   </div>
 
 </div>
+
+<script>
+// Logic mirrors src/jfet_model.py and src/self_bias.py (same formulas/conditions)
+function transferCurrent(idss, vp, vgs) {
+  if (!(idss > 0)) throw new Error("IDSS must be positive.");
+  if (!(vp < 0)) throw new Error("VP must be negative for an N-channel JFET.");
+  if (vgs > 0) throw new Error("VGS > 0 is out of scope for this lab.");
+  if (vgs <= vp) return 0.0;
+  return idss * Math.pow(1.0 - vgs / vp, 2);
+}
+
+function solveSelfBias(vdd, rd, rs, idss, vp) {
+  if (!(idss > 0)) throw new Error("IDSS must be positive.");
+  if (!(vp < 0)) throw new Error("VP must be negative for an N-channel JFET.");
+  if (!(vdd > 0)) throw new Error("VDD must be positive.");
+  if (rd < 0) throw new Error("RD must be non-negative.");
+  if (!(rs > 0)) throw new Error("RS must be positive.");
+
+  function f(id) { return id - idss * Math.pow(1.0 + (id * rs) / vp, 2); }
+
+  let lo = 0.0, hi = idss;
+  let flo = f(lo), fhi = f(hi);
+
+  if (flo * fhi > 0) {
+    return { idq: 0.0, vgsq: 0.0, vds: vdd, status: "warning",
+      warning: "No physically valid root in VP <= VGS <= 0. The Shockley model may not apply to these parameters." };
+  }
+
+  for (let i = 0; i < 100; i++) {
+    const mid = (lo + hi) / 2.0;
+    const fmid = f(mid);
+    if (Math.abs(fmid) < 1e-12) { lo = hi = mid; break; }
+    if (flo * fmid <= 0) { hi = mid; fhi = fmid; }
+    else { lo = mid; flo = fmid; }
+  }
+
+  const idq = (lo + hi) / 2.0;
+  const vgsq = -idq * rs;
+  const vdsq = vdd - idq * (rd + rs);
+  const vgsMinusVp = vgsq - vp;
+
+  if (vdsq < vgsMinusVp - 1e-9) {
+    return { idq, vgsq, vds: vdsq, status: "warning",
+      warning: `VDS (${vdsq.toFixed(3)} V) < VGS - VP (${vgsMinusVp.toFixed(3)} V). Device may not be in saturation; Shockley result is not reliable.` };
+  }
+  return { idq, vgsq, vds: vdsq, status: "valid", warning: null };
+}
+
+function fmt(n, digits=3) { return Number.isFinite(n) ? n.toFixed(digits) : "-"; }
+
+function update() {
+  const idss = parseFloat(document.getElementById('in_idss').value);
+  const vp = parseFloat(document.getElementById('in_vp').value);
+  const vdd = parseFloat(document.getElementById('in_vdd').value);
+  const rd = parseFloat(document.getElementById('in_rd').value);
+  const rs = parseFloat(document.getElementById('in_rs').value);
+
+  const outIdq = document.getElementById('out_idq');
+  const outVgsq = document.getElementById('out_vgsq');
+  const outVds = document.getElementById('out_vds');
+  const outStatus = document.getElementById('out_status');
+  const msgOk = document.getElementById('msg_ok');
+  const msgWarn = document.getElementById('msg_warn');
+
+  function showWarn(text) {
+    msgWarn.style.display = 'block'; msgWarn.textContent = text;
+    msgOk.style.display = 'none'; msgOk.textContent = '';
+  }
+  function showOk(text) {
+    msgOk.style.display = 'block'; msgOk.textContent = text;
+    msgWarn.style.display = 'none'; msgWarn.textContent = '';
+  }
+  function clearMsgs() { msgOk.style.display='none'; msgWarn.style.display='none'; msgOk.textContent=''; msgWarn.textContent=''; }
+
+  // Live labels on circuit
+  document.getElementById('lbl_vdd').textContent = fmt(vdd,2) + " V";
+  document.getElementById('lbl_rd').textContent = fmt(rd,2) + " kΩ";
+  document.getElementById('lbl_rs').textContent = fmt(rs,2) + " kΩ";
+
+  // Validate inputs for transfer
+  clearMsgs();
+  let curvePoints = [];
+  let transferOk = true;
+  try {
+    if (!(idss > 0)) throw new Error("IDSS must be positive.");
+    if (!(vp < 0)) throw new Error("VP must be negative for an N-channel JFET.");
+    const steps = 120;
+    for (let i = 0; i <= steps; i++) {
+      const vgs = vp + (0 - vp) * (i / steps);
+      const id = transferCurrent(idss, vp, vgs);
+      curvePoints.push({vgs, id});
+    }
+  } catch (e) {
+    transferOk = false;
+    showWarn("Input error: " + e.message);
+  }
+
+  // Solve self-bias
+  let q = null;
+  try {
+    q = solveSelfBias(vdd, rd, rs, idss, vp);
+    outIdq.textContent = fmt(q.idq) + " mA";
+    outVgsq.textContent = fmt(q.vgsq) + " V";
+    outVds.textContent = fmt(q.vds) + " V";
+    outStatus.textContent = q.status;
+    document.getElementById('lbl_idq').textContent = "I_DQ = " + fmt(q.idq) + " mA";
+    document.getElementById('lbl_vgsq').textContent = "V_GSQ = " + fmt(q.vgsq) + " V";
+    document.getElementById('lbl_vds').textContent = "V_DS = " + fmt(q.vds) + " V";
+    if (q.status === "warning") showWarn("Warning: " + q.warning);
+    else showOk("สถานะ valid: จุด Q อยู่ในช่วง VP ≤ VGS ≤ 0 และผ่านเงื่อนไข saturation (VDS ≥ VGS − VP).");
+  } catch (e) {
+    outIdq.textContent = outVgsq.textContent = outVds.textContent = outStatus.textContent = "-";
+    document.getElementById('lbl_idq').textContent = "I_DQ = -";
+    document.getElementById('lbl_vgsq').textContent = "V_GSQ = -";
+    document.getElementById('lbl_vds').textContent = "V_DS = -";
+    showWarn("Input error: " + e.message);
+  }
+
+  // Draw curve
+  const plot = {x0:70, y0:350, x1:420, y1:90}; // plot area
+  const vpMin = vp < 0 ? vp : -1;
+  const idMax = (idss > 0 ? idss : 1);
+  function sx(vgs) { return plot.x0 + ((vgs - vpMin) / (0 - vpMin)) * (plot.x1 - plot.x0); }
+  function sy(id) { return plot.y0 - (id / idMax) * (plot.y0 - plot.y1); }
+
+  document.getElementById('ax_vp').textContent = fmt(vpMin,2);
+  document.getElementById('ax_idss').textContent = fmt(idMax,2);
+
+  let d = "";
+  if (transferOk && curvePoints.length) {
+    d = curvePoints.map((p, i) => (i===0?"M":"L") + sx(p.vgs).toFixed(2) + " " + sy(p.id).toFixed(2)).join(" ");
+  }
+  document.getElementById('curve').setAttribute('d', d);
+
+  // Q point
+  const qdot = document.getElementById('qdot');
+  const qlabel = document.getElementById('qlabel');
+  const qguide = document.getElementById('qguide');
+  if (transferOk && q && Number.isFinite(q.vgsq) && Number.isFinite(q.idq) && q.vgsq >= vpMin - 1e-9 && q.vgsq <= 0.0001) {
+    const qx = sx(q.vgsq), qy = sy(q.idq);
+    qdot.setAttribute('cx', qx); qdot.setAttribute('cy', qy); qdot.style.display = 'block';
+    qlabel.setAttribute('x', qx + 10); qlabel.setAttribute('y', qy - 8); qlabel.style.display = 'block';
+    qguide.setAttribute('d', `M ${qx.toFixed(2)} ${qy.toFixed(2)} V ${plot.y0} M ${plot.x0} ${qy.toFixed(2)} H ${qx.toFixed(2)}`);
+  } else {
+    qdot.style.display = 'none'; qlabel.style.display = 'none'; qguide.setAttribute('d','');
+  }
+}
+
+['in_idss','in_vp','in_vdd','in_rd','in_rs'].forEach(id => {
+  document.getElementById(id).addEventListener('input', update);
+});
+update();
+</script>
 </body>
 </html>
