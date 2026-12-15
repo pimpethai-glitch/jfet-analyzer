@@ -40,6 +40,20 @@
     <h2>1. วงจร N-channel JFET Self-Bias และกราฟ Transfer Characteristic (ปรับค่าได้)</h2>
     <p class="note">อ้างอิงภาพที่ 1 ใน Lab05 HTML — กราฟและค่า Q-point คำนวณด้วยตรรกะเดียวกับ <code>src/jfet_model.py</code> และ <code>src/self_bias.py</code></p>
 
+    <div class="controls" style="margin-bottom:0">
+      <div style="grid-column: span 2;">
+        <label for="preset">เลือกกรณีทดสอบ (Preset)</label>
+        <select id="preset" style="width:100%;padding:8px;border:1px solid #cedde7;border-radius:6px;font-size:1rem;box-sizing:border-box">
+          <option value="">-- กำหนดค่าเอง --</option>
+          <option value="J1">J1: IDSS=8, VP=-4, VGS=0</option>
+          <option value="J2">J2: IDSS=8, VP=-4, VGS=-4 (cutoff)</option>
+          <option value="J3">J3: IDSS=8, VP=-4, VGS=-2</option>
+          <option value="J4">J4: VDD=15, RD=2, RS=1, IDSS=8, VP=-4</option>
+          <option value="J5">J5: VDD=6, RD=2, RS=1, IDSS=8, VP=-4 (warning)</option>
+          <option value="J6">J6: VP=4 (invalid) หรือ VGS=0.5 (invalid)</option>
+        </select>
+      </div>
+    </div>
     <div class="controls">
       <div><label for="in_idss">I<sub>DSS</sub> (mA)</label><input id="in_idss" type="number" step="0.1" value="8"></div>
       <div><label for="in_vp">V<sub>P</sub> (V, ต้องเป็นลบ)</label><input id="in_vp" type="number" step="0.1" value="-4"></div>
@@ -436,8 +450,32 @@ function update() {
   }
 }
 
+const presets = {
+  J1: {idss:8, vp:-4, vgs:0,   vdd:15, rd:2, rs:1},
+  J2: {idss:8, vp:-4, vgs:-4,  vdd:15, rd:2, rs:1},
+  J3: {idss:8, vp:-4, vgs:-2,  vdd:15, rd:2, rs:1},
+  J4: {idss:8, vp:-4, vgs:-2,  vdd:15, rd:2, rs:1},
+  J5: {idss:8, vp:-4, vgs:-2,  vdd:6,  rd:2, rs:1},
+  J6: {idss:8, vp:4,  vgs:-2,  vdd:15, rd:2, rs:1} // VP invalid (หรือจะลอง VGS=0.5)
+};
+
+document.getElementById('preset').addEventListener('change', (e) => {
+  const p = presets[e.target.value];
+  if (!p) return;
+  document.getElementById('in_idss').value = p.idss;
+  document.getElementById('in_vp').value = p.vp;
+  document.getElementById('in_vgs').value = p.vgs;
+  document.getElementById('in_vdd').value = p.vdd;
+  document.getElementById('in_rd').value = p.rd;
+  document.getElementById('in_rs').value = p.rs;
+  update();
+});
+
 ['in_idss','in_vp','in_vgs','in_vdd','in_rd','in_rs'].forEach(id => {
-  document.getElementById(id).addEventListener('input', update);
+  document.getElementById(id).addEventListener('input', () => {
+    document.getElementById('preset').value = "";
+    update();
+  });
 });
 update();
 </script>
