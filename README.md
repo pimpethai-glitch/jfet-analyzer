@@ -35,7 +35,7 @@ jfet-analyzer/
 
 ตัวอย่างกราฟ (IDSS = 8 mA, VP = −4 V, ช่วง VGS = −4 V ถึง 0 V):
 
-![JFET Transfer Characteristic](outputs/transfer_curve.png)
+![JFET Transfer Characteristic](outputs/transfer_curve.png?v=2)
 
 ## หน่วยที่ใช้
 
